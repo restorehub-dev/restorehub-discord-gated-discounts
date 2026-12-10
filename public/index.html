@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Discord member discounts</title></head>
+<body style="font-family:system-ui;max-width:560px;margin:4rem auto">
+  <h1>Members get a discount</h1>
+  <p>Sign in with Discord to unlock the code for your roles.</p>
+  <button id="login">Login with Discord</button>
+  <p id="out" role="status"></p>
+  <script src="/config.js"></script>
+  <script src="https://restorehub.net/widget.js" data-mode="manual"></script>
+  <script>
+    const out = document.getElementById("out");
+    RestoreHub.init({
+      serverSlug: window.SERVER_SLUG,
+      onSuccess: async ({ token }) => {
+        const res = await fetch("/api/discount", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token }) });
+        const r = await res.json();
+        if (r.status === "ok") out.textContent = `${r.discount.label}: ${r.discount.percent}% off with code ${r.discount.code}`;
+        else if (r.status === "reconsent") { out.innerHTML = 'We need permission to read your roles. <a id="rc">Re-authorize</a>'; document.getElementById("rc").href = r.reconsentUrl; }
+        else if (r.status === "rate_limited") out.textContent = `Busy, try again in ${r.retryAfter}s.`;
+        else if (r.status === "none") out.textContent = "Join our Discord server to unlock a discount.";
+        else out.textContent = r.error ?? "Something went wrong.";
+      },
+      onError: (e) => { out.textContent = e.message; },
+    });
+    document.getElementById("login").onclick = () => RestoreHub.open();
+  </script>
+</body>
+</html>

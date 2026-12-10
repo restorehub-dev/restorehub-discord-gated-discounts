@@ -1,0 +1,8 @@
+{
+  "guildId": "987654321098765432",
+  "rules": [
+    { "label": "Server member", "roleIds": [], "code": "DISCORD10", "percent": 10 },
+    { "label": "Supporter", "roleIds": ["111111111111111111"], "code": "SUPPORTER25", "percent": 25 },
+    { "label": "Booster + VIP", "roleIds": ["222222222222222222", "333333333333333333"], "match": "all", "code": "VIP40", "percent": 40 }
+  ]
+}

@@ -1,6 +1,6 @@
 # Discord-gated discounts with Restore Hub
 
-[![ci](https://github.com/{{GH_ORG}}/restorehub-discord-gated-discounts/actions/workflows/ci.yml/badge.svg)](https://github.com/{{GH_ORG}}/restorehub-discord-gated-discounts/actions/workflows/ci.yml)
+[![ci](https://github.com/restorehub-dev/restorehub-discord-gated-discounts/actions/workflows/ci.yml/badge.svg)](https://github.com/restorehub-dev/restorehub-discord-gated-discounts/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Give discount codes to people who are in your Discord server, or who hold certain roles. Customers sign in with the [Restore Hub](https://restorehub.net) "Login with Discord" widget, and the server checks their membership live with `POST /api/v1/widget/membership`.

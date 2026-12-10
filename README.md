@@ -12,6 +12,16 @@ server:  POST https://api.restorehub.net/api/v1/widget/membership  (Bearer rh_..
          -> best matching rule in discounts.json -> code
 ```
 
+## Using Login with Restore Hub (OIDC) instead of the widget
+
+The widget is deprecated. New sites should sign customers in with **Login with Restore Hub**, a standard OIDC
+provider (issuer `https://api.restorehub.net/api/oauth2`, code + PKCE). See the
+[Next.js quickstart](https://github.com/restorehub-dev/restorehub-nextjs-quickstart) for a working login.
+The id_token's `sub` is the customer's Discord user id, so the gate needs only one change: send
+`{ discordUserId: sub, guildId, roleIds, match }` instead of `{ token, ... }`, to
+`POST /api/v1/members/membership` (the new path; `/widget/membership` is a deprecated alias). Take `sub` from your
+server-side session, never from the browser. This repo's code still uses the widget flow below.
+
 ## Setup
 
 1. In the Restore Hub dashboard, enable the widget for your server, add `http://localhost:3000` to **Allowed origins**, and turn on the **guilds.members.read** scope (`scopeGuildMembers`) if your rules use roles.
